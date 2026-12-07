@@ -1,0 +1,149 @@
+/* ==========================================================================
+   CvK — www.cvk.gr
+   ========================================================================== */
+
+:root {
+  --accent: #3b5998;
+  --accent-strong: #2d4373;
+  --bg: #f4f5f8;
+  --glow: rgb(59 89 152 / .18);
+  --halo: #cddbf5;
+  --halo-soft: #e3eaf8;
+  --text: #1d2026;
+  --muted: #5d6470;
+  --ring: #fff;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #8ea8e6;
+    --accent-strong: #b3c5f0;
+    --bg: #0f1115;
+    --glow: rgb(142 168 230 / .14);
+    --halo: #1e2c4b;
+    --halo-soft: #151c2b;
+    --text: #eceef2;
+    --muted: #9aa1ad;
+    --ring: #1a1d23;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 32px 24px;
+  place-items: center;
+  /* A soft blue glow behind the card, fading to the page colour */
+  background: radial-gradient(circle at 50% 42%, var(--halo) 0, var(--halo-soft) 28%, var(--bg) 62%);
+  color: var(--text);
+  font: 17px/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Profile
+   ========================================================================== */
+
+.profile {
+  display: flex;
+  max-width: 34rem;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: rise .6s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.profile__avatar {
+  width: 144px;
+  height: 144px;
+  margin-bottom: 28px;
+  border: 4px solid var(--ring);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--glow), 0 12px 32px -8px rgb(16 24 40 / .35);
+}
+
+.profile__name {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+}
+
+.profile__title {
+  margin: 12px 0 0;
+  color: var(--accent);
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.profile__about {
+  margin: 24px 0 0;
+  color: var(--muted);
+}
+
+.profile__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 36px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 8px 20px -8px var(--accent);
+  color: #fff;
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color .2s, box-shadow .2s, transform .2s;
+}
+
+.profile__link:hover {
+  background: var(--accent-strong);
+  box-shadow: 0 12px 24px -8px var(--accent);
+  transform: translateY(-1px);
+}
+
+.profile__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .profile__link {
+    color: #0f1115;
+  }
+}
+
+.profile__icon {
+  width: 1.1em;
+  height: 1.1em;
+  fill: currentColor;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile,
+  .profile__link {
+    animation: none;
+    transition: none;
+  }
+}
